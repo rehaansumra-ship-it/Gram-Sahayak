@@ -1,4 +1,4 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="gram_sahayak.SiteMaster" %>
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="gram_sahayak.SiteMaster" %>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -9,7 +9,7 @@
 
     <title>Gram Sahayak - Government Schemes</title>
 
-    <link href="Content/master.css" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/Content/master.css") %>" rel="stylesheet" />
 
     <asp:ContentPlaceHolder ID="HeadContent"
         runat="server">
@@ -18,20 +18,21 @@
 
 <body>
     <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" EnablePartialRendering="true" />
 
         <!-- HEADER: Shared by all pages -->
         <header class="site-header">
             <div class="header-container">
 
-                <a href="Home.aspx" class="brand">
-                    <img src="../image/wheat-logo.svg"
-     alt="Gram Sahayak"
-     class="brand-icon"
-     width="44"
-     height="44" />
+                <a href="<%= ResolveUrl("~/Pages/Home.aspx") %>" class="brand">
+                    <img src="<%= ResolveUrl("~/image/wheat-logo.svg") %>"
+                         alt="Gram Sahayak"
+                         class="brand-icon"
+                         width="40"
+                         height="40" />
                     <span class="brand-text">
                         <strong>ગ્રામ સહાયક</strong>
-                        <small>Gram Sahayak</small>
+                        <small>GRAM SAHAYAK</small>
                     </span>
                 </a>
 
@@ -43,21 +44,25 @@
                 </button>
 
                 <nav class="main-nav" id="mainNav">
-                    <a href="Home.aspx" class="nav-link">Home</a>
-                    <a href="CheckEligibility.aspx"
-                       class="nav-link">Check Eligibility</a>
-                    <a href="Schemes.aspx"
-                       class="nav-link">Schemes</a>
-                    <a href="Compare.aspx"
-                       class="nav-link">Compare</a>
-                    <a href="FAQ.aspx"
-                       class="nav-link">FAQ</a>
-                    <a href="Help.aspx"
-                       class="nav-link">Help</a>
+                    <a href="<%= ResolveUrl("~/Pages/Home.aspx") %>" class="nav-link">Home</a>
+                    <a href="<%= ResolveUrl("~/Pages/Checkeligibility.aspx") %>" class="nav-link">Check Eligibility</a>
+                    <a href="<%= ResolveUrl("~/Pages/Schemes.aspx") %>" class="nav-link">Schemes</a>
+                    <a href="<%= ResolveUrl("~/Pages/Compare.aspx") %>" class="nav-link">Compare</a>
+                    <a href="<%= ResolveUrl("~/Pages/FAQ.aspx") %>" class="nav-link">FAQ</a>
+                    <a href="<%= ResolveUrl("~/Pages/Help.aspx") %>" class="nav-link">Help</a>
 
-                    <a href="CheckEligibility.aspx"
-                       class="header-button">
-                        Check Eligibility
+                    <% if (Session["UserId"] != null || Session["IsLoggedIn"] != null) { %>
+                        <a href="<%= ResolveUrl("~/Pages/Profile.aspx") %>" class="nav-link nav-profile-link">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: -2px; margin-right: 4px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            <span>Profile (<%: Session["UserName"] ?? "પ્રોફાઇલ" %>)</span>
+                        </a>
+                    <% } else { %>
+                        <a href="<%= ResolveUrl("~/Pages/Register.aspx") %>" class="nav-link">Register</a>
+                        <a href="<%= ResolveUrl("~/Pages/Login.aspx") %>" class="nav-link">Login</a>
+                    <% } %>
+
+                    <a href="<%= ResolveUrl("~/Pages/Checkeligibility.aspx") %>" class="btn-header-eligibility">
+                        Check Eligibility &rsaquo;
                     </a>
                 </nav>
 
@@ -71,85 +76,76 @@
             </asp:ContentPlaceHolder>
         </main>
 
-        <!-- FOOTER: Shared by all pages -->
+        <!-- FOOTER: Shared official portal footer -->
         <footer class="site-footer">
-
-            <div class="footer-stats">
-                <div class="footer-stat">
-                    <h2>500+ Schemes</h2>
-                    <p>Central and State Schemes</p>
-                </div>
-
-                <div class="footer-stat">
-                    <h2>28 States Covered</h2>
-                    <p>Across India</p>
-                </div>
-
-                <div class="footer-stat">
-                    <h2>10 Lakh+ Users</h2>
-                    <p>Empowering Rural India</p>
-                </div>
-            </div>
-
-            <div class="footer-main">
-
-                <div class="footer-about">
-                    <a href="Home.aspx" class="footer-brand">
-                                            <img src="../image/wheat-logo.svg"
-     alt="Gram Sahayak"
-     class="brand-icon"
-     width="44"
-     height="44" />
-                        <strong>GRAM SAHAYAK</strong>
+            <div class="footer-main-container">
+                <!-- Column 1: Brand & Initiative -->
+                <div class="footer-column brand-column">
+                    <a href="<%= ResolveUrl("~/Pages/Home.aspx") %>" class="footer-brand">
+                        <img src="<%= ResolveUrl("~/image/wheat-logo.svg") %>"
+                             alt="Gram Sahayak"
+                             class="footer-brand-icon"
+                             width="38"
+                             height="38" />
+                        <span class="footer-brand-text">
+                            <strong>ગ્રામ સહાયક</strong>
+                            <small>GRAM SAHAYAK</small>
+                        </span>
                     </a>
+                    <p class="footer-mission-text">
+                        An official portal to empower rural Indian citizens with direct scheme eligibility checks and step-by-step government guidance.
+                    </p>
+                    <div class="footer-initiative-pill">
+                        <span class="green-dot"></span> Digital India &amp; Gujarat e-Governance Initiative
+                    </div>
+                </div>
 
-                    <p>
-                        Your trusted guide to government schemes.
-                        Find benefits, check your eligibility and
-                        discover opportunities for a better future.
+                <!-- Column 2: Popular Schemes -->
+                <div class="footer-column">
+                    <h3 class="footer-heading">POPULAR SCHEMES</h3>
+                    <ul class="footer-links">
+                        <li><a href="<%= ResolveUrl("~/Pages/Schemes.aspx") %>">PM Kisan Yojana</a></li>
+                        <li><a href="<%= ResolveUrl("~/Pages/Schemes.aspx") %>">Ayushman Bharat</a></li>
+                        <li><a href="<%= ResolveUrl("~/Pages/Schemes.aspx") %>">PM Awas Yojana</a></li>
+                        <li><a href="<%= ResolveUrl("~/Pages/Schemes.aspx") %>">Sukanya Samriddhi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Resources -->
+                <div class="footer-column">
+                    <h3 class="footer-heading">RESOURCES</h3>
+                    <ul class="footer-links">
+                        <li><a href="<%= ResolveUrl("~/Pages/Help.aspx") %>">State Wise Portals</a></li>
+                        <li><a href="<%= ResolveUrl("~/Pages/Help.aspx") %>">User Help Manual</a></li>
+                        <li><a href="<%= ResolveUrl("~/Pages/FAQ.aspx") %>">FAQ / Support</a></li>
+                        <li><a href="<%= ResolveUrl("~/Pages/Help.aspx") %>">Latest Announcements</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: National Initiatives -->
+                <div class="footer-column initiatives-column">
+                    <h3 class="footer-heading">NATIONAL INITIATIVES</h3>
+                    <div class="initiatives-badges">
+                        <span class="initiative-badge">Swachh Bharat</span>
+                        <span class="initiative-badge">Digital India</span>
+                    </div>
+                    <p class="initiatives-subtext">
+                        In coordination with Ministry of Electronics and Information Technology, Government of India.
                     </p>
                 </div>
-
-                <div class="footer-column">
-                    <h3>Popular Schemes</h3>
-                    <a href="Schemes.aspx">PM-Kisan Yojana</a>
-                    <a href="Schemes.aspx">Ayushman Bharat</a>
-                    <a href="Schemes.aspx">PM Awas Yojana</a>
-                    <a href="Schemes.aspx">Scholarship Schemes</a>
-                </div>
-
-                <div class="footer-column">
-                    <h3>Quick Links</h3>
-                    <a href="CheckEligibility.aspx">
-                        Check Eligibility
-                    </a>
-                    <a href="Schemes.aspx">Browse Schemes</a>
-                    <a href="Compare.aspx">Compare Schemes</a>
-                    <a href="FAQ.aspx">Frequently Asked Questions</a>
-                </div>
-
-                <div class="footer-column">
-                    <h3>Important Information</h3>
-                    <a href="Help.aspx">How It Works</a>
-                    <a href="Help.aspx">Help & Support</a>
-                    <a href="FAQ.aspx">FAQs</a>
-                    <a href="Help.aspx">Official Resources</a>
-                </div>
-
             </div>
 
-            <div class="footer-bottom">
-                <p>
-                    &copy; <%= DateTime.Now.Year %>
-                    Gram Sahayak. All rights reserved.
-                </p>
-
-                <p>
-                    Eligibility information should be verified
-                    with the relevant official government portal.
-                </p>
+            <!-- Bottom Disclaimer Bar -->
+            <div class="footer-disclaimer-bar">
+                <div class="disclaimer-container">
+                    <div class="disclaimer-left">
+                        &copy; 2026 Government of India &bull; Developed with civic pride.
+                    </div>
+                    <div class="disclaimer-right">
+                        Disclaimer: This is a policy facilitation portal. Final verification is done by local panchayat / district administrators.
+                    </div>
+                </div>
             </div>
-
         </footer>
 
     </form>

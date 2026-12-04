@@ -9,9 +9,8 @@
 
 namespace gram_sahayak.Pages
 {
-
-
     public partial class Schemes
     {
+        protected global::System.Web.UI.WebControls.Repeater rptSchemes;
     }
 }

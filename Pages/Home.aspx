@@ -20,7 +20,7 @@
 
                 <span class="hero-badge">
                     ✦ &nbsp; Natural Growth &nbsp; • &nbsp;
-                    500+ Schemes Covered
+                    <asp:Literal ID="litHeroSchemeCount" runat="server" Text="11" /> Schemes Available
                 </span>
 
                 <h1>
@@ -41,7 +41,7 @@
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="CheckEligibility.aspx"
+                    <a href="Checkeligibility.aspx"
                        class="btn-primary">
                         Check My Eligibility
                         <span>›</span>
@@ -126,120 +126,35 @@
             </div>
 
             <a href="Schemes.aspx" class="view-all-link">
-                View All 500+ Schemes →
+                <asp:Literal ID="litTotalSchemesLabel" runat="server" Text="View All Schemes →" />
             </a>
 
         </div>
 
         <div class="schemes-grid">
+            <asp:Repeater ID="rptPopularSchemes" runat="server">
+                <ItemTemplate>
+                    <article class="scheme-card">
+                        <span class="scheme-tag"><%# HttpUtility.HtmlEncode(Convert.ToString(Eval("Category"))) %></span>
 
-            <!-- SCHEME 1 -->
-            <article class="scheme-card">
+                        <div class="scheme-top">
+                            <h3><%# HttpUtility.HtmlEncode(Convert.ToString(Eval("SchemeName"))) %></h3>
 
-                <span class="scheme-tag">Agriculture</span>
+                            <span class="scheme-amount">
+                                <%# HttpUtility.HtmlEncode(Convert.ToString(Eval("ShortBenefit"))) %>
+                            </span>
+                        </div>
 
-                <div class="scheme-top">
-                    <h3>PM Kisan Samman Nidhi</h3>
+                        <p>
+                            <%# HttpUtility.HtmlEncode(Convert.ToString(Eval("Benefit"))) %>
+                        </p>
 
-                    <span class="scheme-amount">
-                        ₹6,000 / year
-                    </span>
-                </div>
-
-                <p>
-                    Financial assistance by the Government
-                    of India that provides eligible farmers
-                    with direct income support.
-                </p>
-
-                <a href="CheckEligibility.aspx"
-                   class="scheme-link">
-                    Check Eligibility →
-                </a>
-
-            </article>
-
-
-            <!-- SCHEME 2 -->
-            <article class="scheme-card">
-
-                <span class="scheme-tag">Healthcare</span>
-
-                <div class="scheme-top">
-                    <h3>Ayushman Bharat (PM-JAY)</h3>
-
-                    <span class="scheme-amount">
-                        Up to ₹5 lakh / year
-                    </span>
-                </div>
-
-                <p>
-                    National health protection scheme
-                    providing eligible families with
-                    cashless hospital treatment.
-                </p>
-
-                <a href="CheckEligibility.aspx"
-                   class="scheme-link">
-                    Check Eligibility →
-                </a>
-
-            </article>
-
-
-            <!-- SCHEME 3 -->
-            <article class="scheme-card">
-
-                <span class="scheme-tag">Housing</span>
-
-                <div class="scheme-top">
-                    <h3>Pradhan Mantri Awas Yojana (Rural)</h3>
-
-                    <span class="scheme-amount">
-                        Housing assistance
-                    </span>
-                </div>
-
-                <p>
-                    Assistance for eligible rural households
-                    to build a permanent home with basic
-                    amenities and improved living conditions.
-                </p>
-
-                <a href="CheckEligibility.aspx"
-                   class="scheme-link">
-                    Check Eligibility →
-                </a>
-
-            </article>
-
-
-            <!-- SCHEME 4 -->
-            <article class="scheme-card">
-
-                <span class="scheme-tag">Women Empowerment</span>
-
-                <div class="scheme-top">
-                    <h3>Sukanya Samriddhi Yojana</h3>
-
-                    <span class="scheme-amount">
-                        Savings scheme
-                    </span>
-                </div>
-
-                <p>
-                    A government-backed savings scheme
-                    designed to help families save for
-                    an eligible girl child's future.
-                </p>
-
-                <a href="CheckEligibility.aspx"
-                   class="scheme-link">
-                    Check Eligibility →
-                </a>
-
-            </article>
-
+                        <a href="Checkeligibility.aspx" class="scheme-link">
+                            Check Eligibility →
+                        </a>
+                    </article>
+                </ItemTemplate>
+            </asp:Repeater>
         </div>
     </section>
 

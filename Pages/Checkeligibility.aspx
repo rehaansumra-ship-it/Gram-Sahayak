@@ -6,7 +6,6 @@
           rel="stylesheet" type="text/css" />
 </asp:Content>
 
-
 <asp:Content ID="EligibilityContent"
     ContentPlaceHolderID="MainContent"
     runat="server">
@@ -41,14 +40,13 @@
                 <h2 class="wizard-title">Personal Details</h2>
                 <p class="wizard-description">Tell us a little about yourself.</p>
 
-                <asp:ValidationSummary ID="ValidationSummary1" runat="server" CssClass="validation-summary" HeaderText="Please correct the following:" ShowSummary="true" DisplayMode="BulletList" ValidationGroup="Step1" />
-
                 <div class="eligibility-fields">
 
                     <div class="field-group">
                         <label for="age">Age of Applicant (વય)</label>
-                        <input type="number" id="age" runat="server" ClientIDMode="Static" min="1" max="120" value="42" required />
+                        <input type="number" id="age" runat="server" ClientIDMode="Static" value="42" />
                         <asp:RequiredFieldValidator ID="rvAge" runat="server" ControlToValidate="age" ErrorMessage="Please enter age." Display="Dynamic" CssClass="field-error" ValidationGroup="Step1" />
+                        <asp:RangeValidator ID="rngAge" runat="server" ControlToValidate="age" Type="Integer" MinimumValue="1" MaximumValue="120" ErrorMessage="Please enter a valid age between 1 and 120." Display="Dynamic" CssClass="field-error" ValidationGroup="Step1" />
                     </div>
 
                     <div class="field-group">
@@ -71,7 +69,7 @@
 
                     <div class="field-group">
                         <label for="state">State of Residence</label>
-                        <select id="state" runat="server" ClientIDMode="Static" required>
+                        <select id="state" runat="server" ClientIDMode="Static">
                             <option value="Gujarat">Gujarat</option>
                             <option value="Rajasthan">Rajasthan</option>
                             <option value="Maharashtra">Maharashtra</option>
@@ -85,7 +83,7 @@
 
                     <div class="field-group">
                         <label for="occupation">Primary Occupation</label>
-                        <select id="occupation" runat="server" ClientIDMode="Static" required>
+                        <select id="occupation" runat="server" ClientIDMode="Static">
                             <option value="Farmer">Farmer / Agriculture</option>
                             <option value="Student">Student</option>
                             <option value="Self-employed">Self-employed</option>
@@ -99,7 +97,7 @@
 
                     <div class="field-group">
                         <label for="income">Annual Family Income</label>
-                        <select id="income" runat="server" ClientIDMode="Static" required>
+                        <select id="income" runat="server" ClientIDMode="Static">
                             <option value="0-150000">Below ₹1,50,000</option>
                             <option value="150000-300000">₹1,50,000–₹3,00,000</option>
                             <option value="300000-500000">₹3,00,000–₹5,00,000</option>
@@ -116,13 +114,11 @@
                 <h2 class="wizard-title">Category & Household</h2>
                 <p class="wizard-description">Help us understand your household circumstances.</p>
 
-                <asp:ValidationSummary ID="ValidationSummary2" runat="server" CssClass="validation-summary" HeaderText="Please correct the following:" ShowSummary="true" DisplayMode="BulletList" ValidationGroup="Step2" />
-
                 <div class="eligibility-fields">
 
                     <div class="field-group">
                         <label for="caste">Caste Category</label>
-                        <select id="caste" runat="server" ClientIDMode="Static" required>
+                        <select id="caste" runat="server" ClientIDMode="Static">
                             <option value="General">General</option>
                             <option value="OBC" selected>OBC</option>
                             <option value="SC">SC</option>
@@ -135,7 +131,7 @@
 
                     <div class="field-group">
                         <label for="familySize">Family Members</label>
-                        <select id="familySize" runat="server" ClientIDMode="Static" required>
+                        <select id="familySize" runat="server" ClientIDMode="Static">
                             <option value="1">1 member</option>
                             <option value="2">2 members</option>
                             <option value="3">3 members</option>
@@ -148,7 +144,7 @@
 
                     <div class="field-group">
                         <label for="houseType">Place of Residence</label>
-                        <select id="houseType" runat="server" ClientIDMode="Static" required>
+                        <select id="houseType" runat="server" ClientIDMode="Static">
                             <option value="Rural" selected>Rural / Village</option>
                             <option value="Urban">Urban / City</option>
                         </select>
@@ -255,7 +251,7 @@
 
                 <div class="privacy-note">
                     <strong>Privacy reminder</strong>
-                    <p>These answers are used by this demonstration to show possible scheme matches. Do not enter Aadhaar numbers, bank details or other sensitive identifiers.</p>
+                    <p>Your eligibility check summary is saved to your Gram Sahayak profile history. Do not enter Aadhaar numbers, bank details or other sensitive identifiers here.</p>
                 </div>
             </div>
 
@@ -264,6 +260,7 @@
                 <h2 class="wizard-title">Your Scheme Results</h2>
                 <p class="wizard-description">Potential matches based on the information you entered.</p>
 
+                <div id="eligibilitySaveStatus" class="results-summary" style="display:none; margin-bottom: 12px; background:#e9f7ee; color:#176b45; border:1px solid #bbf7d0;"></div>
                 <div id="resultsSummary" class="results-summary"></div>
                 <div id="resultsList" class="results-list"></div>
 
@@ -313,8 +310,8 @@
             </div>
 
             <div class="info-item">
-                <h3>Privacy Assured</h3>
-                <p>This demonstration processes your answers in your browser and does not submit them to a server.</p>
+                <h3>Saved to Your Account</h3>
+                <p>Your completed eligibility checks are stored in your citizen profile so you can review matched schemes anytime.</p>
             </div>
         </aside>
 
@@ -380,55 +377,33 @@
                 step === 3 ? "View Results →" :
                     step === 4 ? "Start Again ↻" : "Next Step →";
 
-            nextButton.style.display = step === 4 ? "none" : "inline-block";
+            nextButton.style.display = "inline-block";
 
             if (step === 4) {
                 backButton.textContent = "← Edit Answers";
             } else {
                 backButton.textContent = "← Back";
+                var saveStatus = document.getElementById("eligibilitySaveStatus");
+                if (saveStatus) {
+                    saveStatus.style.display = "none";
+                    saveStatus.textContent = "";
+                }
             }
 
             clearMessage();
         }
 
         function validateStep(step) {
-            // Run ASP.NET client-side validation for the current wizard step
+            // Run ASP.NET .aspx validation controls for the current wizard step
             if (typeof(Page_ClientValidate) === 'function') {
-                try {
-                    var vg = null;
-                    if (step === 1) vg = 'Step1';
-                    else if (step === 2) vg = 'Step2';
-                    if (vg) {
-                        Page_ClientValidate(vg);
-                        if (typeof(Page_IsValid) !== 'undefined' && !Page_IsValid) {
-                            showMessage("Please complete all required fields.");
-                            return false;
-                        }
+                var vg = null;
+                if (step === 1) vg = 'Step1';
+                else if (step === 2) vg = 'Step2';
+                if (vg) {
+                    Page_ClientValidate(vg);
+                    if (typeof(Page_IsValid) !== 'undefined' && !Page_IsValid) {
+                        return false;
                     }
-                } catch (e) {
-                    // ignore if client validation not available
-                }
-            }
-            if (step === 1) {
-                var age = Number(getValue("age"));
-
-                if (!age || age < 1 || age > 120) {
-                    showMessage("Please enter a valid age between 1 and 120.");
-                    return false;
-                }
-
-                if (!getValue("state") || !getValue("occupation") ||
-                    !getValue("income")) {
-                    showMessage("Please complete all required personal details.");
-                    return false;
-                }
-            }
-
-            if (step === 2) {
-                if (!getValue("caste") || !getValue("familySize") ||
-                    !getValue("houseType")) {
-                    showMessage("Please complete your category and household details.");
-                    return false;
                 }
             }
 
@@ -534,6 +509,44 @@
                 card.appendChild(badge);
                 list.appendChild(card);
             });
+
+            saveEligibilityToDatabase(schemes);
+        }
+
+        function saveEligibilityToDatabase(schemes) {
+            var statusEl = document.getElementById("eligibilitySaveStatus");
+            if (!statusEl) return;
+
+            var schemeNames = schemes.map(function (s) { return s.name; }).join(", ");
+            var payload = {
+                age: Number(getValue("age")) || 0,
+                gender: getRadio("gender") || "",
+                stateName: getValue("state") || "",
+                occupation: getValue("occupation") || "",
+                incomeCategory: getValue("income") || "",
+                casteCategory: getValue("caste") || "",
+                familySize: Number(getValue("familySize")) || 0,
+                houseType: getValue("houseType") || "",
+                landHolding: getRadio("land") || "",
+                eligibleSchemes: schemeNames
+            };
+
+            fetch("<%= ResolveUrl("~/Pages/Checkeligibility.aspx/SaveEligibilityResult") %>", {
+                method: "POST",
+                headers: { "Content-Type": "application/json; charset=utf-8" },
+                body: JSON.stringify(payload)
+            })
+            .then(function (res) { return res.json(); })
+            .then(function (data) {
+                var result = data && data.d ? data.d : data;
+                if (result && result.success) {
+                    statusEl.style.display = "block";
+                    statusEl.textContent = "✔ Saved to database (Reference ID: #" + result.referenceCode + ") — view anytime in your Profile.";
+                }
+            })
+            .catch(function () {
+                // Non-blocking: results remain visible even if background save fails
+            });
         }
 
         document.querySelectorAll(
@@ -552,6 +565,7 @@
 
         nextButton.addEventListener("click", function () {
             if (currentStep === 4) {
+                showStep(1);
                 return;
             }
 

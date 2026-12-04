@@ -1,4 +1,4 @@
-﻿
+
 /* ===== GENERAL STYLES ===== */
 
 * {
@@ -102,20 +102,94 @@ a {
         color: #168c22;
     }
 
+.header-session-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-session-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 11.5px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.header-session-badge .session-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #10b981;
+    display: inline-block;
+}
+
+.header-session-badge strong {
+    color: #0f172a;
+}
+
+.btn-header-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #ffffff;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.btn-header-logout:hover {
+    background-color: #fff1f2;
+    border-color: #fca5a5;
+    color: #b91c1c;
+}
+
+.btn-header-eligibility {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 18px;
+    background: #065f46;
+    color: #ffffff;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.btn-header-eligibility:hover {
+    background: #047857;
+    color: #ffffff;
+}
+
 .header-button {
     display: inline-block;
-    padding: 10px 16px;
-    background: #138c24;
+    padding: 8px 18px;
+    background: #065f46;
     color: #ffffff;
-    border-radius: 22px;
-    font-size: 11px;
+    border-radius: 20px;
+    font-size: 12px;
     font-weight: bold;
     white-space: nowrap;
     transition: background 0.2s ease;
 }
 
     .header-button:hover {
-        background: #0c701b;
+        background: #047857;
         color: #ffffff;
     }
 
@@ -130,110 +204,158 @@ a {
     cursor: pointer;
 }
 
-/* ===== FOOTER STATISTICS ===== */
+/* ===== OFFICIAL FOOTER (Central & Gujarat State Portal) ===== */
 
 .site-footer {
-    background: #202b83;
+    background: #0d172e;
     color: #ffffff;
+    padding-top: 48px;
 }
 
-.footer-stats {
-    background: #138c08;
-    padding: 22px 20px;
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    text-align: center;
-}
-
-.footer-stat {
-    flex: 1;
-    max-width: 280px;
-}
-
-    .footer-stat h2 {
-        font-size: 20px;
-        line-height: 1.4;
-        margin-bottom: 3px;
-    }
-
-    .footer-stat p {
-        font-size: 11px;
-        color: #e1f3dd;
-    }
-
-/* ===== FOOTER MAIN CONTENT ===== */
-
-.footer-main {
-    max-width: 1200px;
-    margin: auto;
-    padding: 38px 24px;
+.footer-main-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
     display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
-    gap: 32px;
+    grid-template-columns: 1.4fr 1fr 1fr 1.15fr;
+    gap: 36px;
+}
+
+.brand-column {
+    max-width: 320px;
 }
 
 .footer-brand {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     color: #ffffff;
-    font-size: 12px;
-    margin-bottom: 15px;
+    text-decoration: none;
+    margin-bottom: 14px;
 }
 
-    .footer-brand .brand-icon {
-        width: 29px;
-        height: 29px;
-        font-size: 18px;
-    }
+.footer-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
 
-.footer-about p {
-    max-width: 260px;
-    font-size: 11px;
-    line-height: 1.9;
-    color: #d5d9f5;
+.footer-brand-text strong {
+    font-size: 15px;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+}
+
+.footer-brand-text small {
+    font-size: 10.5px;
+    color: #94a3b8;
+    letter-spacing: 0.5px;
+}
+
+.footer-mission-text {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin-bottom: 16px;
+}
+
+.footer-initiative-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #34d399;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.green-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #10b981;
+    display: inline-block;
 }
 
 .footer-column {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
 }
 
-    .footer-column h3 {
-        font-size: 12px;
-        color: #ffb43b;
-        margin-bottom: 5px;
-    }
+.footer-heading {
+    font-size: 12px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.6px;
+    margin-bottom: 16px;
+}
 
-    .footer-column a {
-        font-size: 11px;
-        color: #e0e3f8;
-        transition: color 0.2s ease;
-    }
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
 
-        .footer-column a:hover {
-            color: #ffbd51;
-        }
+.footer-links a {
+    color: #cbd5e1;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
 
-/* ===== FOOTER BOTTOM ===== */
+.footer-links a:hover {
+    color: #38bdf8;
+}
 
-.footer-bottom {
-    max-width: 1200px;
-    margin: auto;
-    padding: 15px 24px 22px;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
+.initiatives-badges {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.initiative-badge {
+    background-color: #ffffff;
+    color: #0f172a;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.initiatives-subtext {
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #94a3b8;
+}
+
+/* Disclaimer bottom bar */
+.footer-disclaimer-bar {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 16px 0;
+}
+
+.disclaimer-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
     display: flex;
     justify-content: space-between;
-    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11px;
+    color: #94a3b8;
 }
 
-    .footer-bottom p {
-        font-size: 10px;
-        color: #d5d9f5;
-    }
+.disclaimer-right {
+    text-align: right;
+    max-width: 580px;
+}
 
 /* ===== TABLET ===== */
 

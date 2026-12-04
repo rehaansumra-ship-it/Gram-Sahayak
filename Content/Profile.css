@@ -1,0 +1,419 @@
+/* ==========================================================================
+   GRAM SAHAYAK - CITIZEN PROFILE PAGE STYLES
+   Official Gujarat / Central Government Portal UI Theme
+   ========================================================================== */
+
+/* Sub-header / Breadcrumbs bar */
+.profile-subbar {
+    background-color: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 12px 0;
+    font-size: 13px;
+}
+
+.profile-subbar-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.breadcrumb-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    font-size: 12.5px;
+}
+
+.breadcrumb-nav a {
+    color: #64748b;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.breadcrumb-nav a:hover {
+    color: #047857;
+}
+
+.bc-sep {
+    color: #cbd5e1;
+    font-size: 11px;
+}
+
+.bc-current {
+    color: #0f172a;
+    font-weight: 600;
+}
+
+.official-citizen-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Main Profile Layout Container */
+.profile-main-section {
+    background-color: #f5f8f4;
+    padding: 36px 0 60px;
+    min-height: calc(100vh - 220px);
+}
+
+.profile-layout-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+/* LEFT COLUMN: Identity & Quick Actions Card */
+.profile-sidebar-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.profile-avatar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.profile-avatar-circle {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: #176b45;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);
+    border: 3px solid #ffffff;
+    outline: 2px solid #a7f3d0;
+}
+
+.profile-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 4px;
+}
+
+.profile-subtitle {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0 0 10px;
+}
+
+.profile-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+/* Aadhaar Summary Box */
+.aadhaar-status-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px 16px;
+}
+
+.aadhaar-status-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: #475569;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.aadhaar-status-number {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #0f172a;
+    font-family: monospace;
+}
+
+.aadhaar-status-notlinked {
+    font-size: 13px;
+    font-weight: 600;
+    color: #b45309;
+}
+
+/* Sidebar Details List */
+.sidebar-meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.sidebar-meta-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.sidebar-meta-label {
+    color: #64748b;
+}
+
+.sidebar-meta-val {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+/* DEDICATED LOGOUT BUTTON (Only on Profile page) */
+.profile-logout-section {
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.btn-profile-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 18px;
+    background: #fff1f2;
+    color: #be123c;
+    border: 1.5px solid #fecdd3;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.btn-profile-logout:hover {
+    background: #e11d48;
+    color: #ffffff;
+    border-color: #be123c;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+}
+
+.logout-security-note {
+    font-size: 11.5px;
+    color: #94a3b8;
+    text-align: center;
+    margin-top: 8px;
+    line-height: 1.4;
+}
+
+/* RIGHT COLUMN: Edit Profile Form Card */
+.profile-content-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    padding: 32px 36px;
+}
+
+.profile-card-header {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.profile-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 6px;
+}
+
+.profile-desc {
+    font-size: 13.5px;
+    color: #64748b;
+    margin: 0;
+}
+
+/* Profile Form Sections */
+.form-section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 24px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-section-title:first-of-type {
+    margin-top: 0;
+}
+
+.form-grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 22px;
+}
+
+.form-col-full {
+    grid-column: 1 / -1;
+}
+
+.profile-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.profile-form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.profile-form-control {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #0f172a;
+    background-color: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+    box-sizing: border-box;
+}
+
+.profile-form-control:focus {
+    outline: none;
+    border-color: #047857;
+    box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.12);
+}
+
+.profile-form-control[disabled],
+.profile-form-control:disabled {
+    background-color: #f8fafc;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+.field-help-text {
+    font-size: 11.5px;
+    color: #64748b;
+    margin-top: 3px;
+}
+
+/* Feedback messages */
+.profile-feedback-box {
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-feedback-success {
+    background-color: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.profile-feedback-error {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.profile-error-text {
+    font-size: 12px;
+    color: #dc2626;
+    font-weight: 500;
+}
+
+/* Action button row */
+.profile-actions-row {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+}
+
+.btn-profile-save {
+    padding: 12px 28px;
+    background-color: #f39a24;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(243, 154, 36, 0.25);
+}
+
+.btn-profile-save:hover {
+    background-color: #df8210;
+    box-shadow: 0 4px 14px rgba(223, 130, 16, 0.35);
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .profile-layout-container {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-content-card {
+        padding: 24px 20px;
+    }
+
+    .form-grid-2col {
+        grid-template-columns: 1fr;
+    }
+}

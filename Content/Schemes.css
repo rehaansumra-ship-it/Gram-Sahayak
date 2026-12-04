@@ -541,3 +541,40 @@
             padding: 7px 9px;
         }
 }
+
+.scheme-gujarati-sub {
+    font-size: 13px;
+    color: #277448;
+    font-weight: 600;
+    margin: -4px 0 8px;
+}
+
+.scheme-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.btn-save-scheme {
+    border: 1px solid #176b45;
+    background: #f0fdf4;
+    color: #176b45;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+    .btn-save-scheme:hover {
+        background: #dcfce7;
+    }
+
+    .btn-save-scheme.saved {
+        background: #176b45;
+        color: #ffffff;
+    }

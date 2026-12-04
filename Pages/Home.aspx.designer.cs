@@ -9,9 +9,10 @@
 
 namespace gram_sahayak.Pages
 {
-
-
     public partial class Home
     {
+        protected global::System.Web.UI.WebControls.Literal litHeroSchemeCount;
+        protected global::System.Web.UI.WebControls.Literal litTotalSchemesLabel;
+        protected global::System.Web.UI.WebControls.Repeater rptPopularSchemes;
     }
 }

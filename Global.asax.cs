@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -16,6 +16,9 @@ namespace gram_sahayak
             // Code that runs on application startup
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
+
+            // Ensure database tables and seed data exist
+            gram_sahayak.Data.DbHelper.EnsureDatabaseAndTables();
         }
     }
 }

@@ -19,30 +19,15 @@
 
         <div class="compare-selectors">
             <select class="scheme-select" id="schemeSelect1" aria-label="First scheme">
-                <option value="kisan" selected>PM Kisan Samman Nidhi</option>
-                <option value="ayushman">Ayushman Bharat (PM-JAY)</option>
-                <option value="awas">PM Awas Yojana (Rural)</option>
-                <option value="sukanya">Sukanya Samriddhi Yojana</option>
-                <option value="shram">PM Shram Yogi Maandhan</option>
-                <option value="scholarship">Post Matric Scholarship</option>
+                <asp:Literal ID="litSelect1Options" runat="server" />
             </select>
 
             <select class="scheme-select" id="schemeSelect2" aria-label="Second scheme">
-                <option value="kisan">PM Kisan Samman Nidhi</option>
-                <option value="ayushman" selected>Ayushman Bharat (PM-JAY)</option>
-                <option value="awas">PM Awas Yojana (Rural)</option>
-                <option value="sukanya">Sukanya Samriddhi Yojana</option>
-                <option value="shram">PM Shram Yogi Maandhan</option>
-                <option value="scholarship">Post Matric Scholarship</option>
+                <asp:Literal ID="litSelect2Options" runat="server" />
             </select>
 
             <select class="scheme-select" id="schemeSelect3" aria-label="Third scheme">
-                <option value="kisan">PM Kisan Samman Nidhi</option>
-                <option value="ayushman">Ayushman Bharat (PM-JAY)</option>
-                <option value="awas" selected>PM Awas Yojana (Rural)</option>
-                <option value="sukanya">Sukanya Samriddhi Yojana</option>
-                <option value="shram">PM Shram Yogi Maandhan</option>
-                <option value="scholarship">Post Matric Scholarship</option>
+                <asp:Literal ID="litSelect3Options" runat="server" />
             </select>
         </div>
 
@@ -120,74 +105,7 @@
     (function () {
         "use strict";
 
-        const schemes = {
-            kisan: {
-                name: "PM Kisan Samman Nidhi",
-                category: "Agriculture",
-                benefit: "₹6,000 per year through direct bank transfer",
-                age: "No specific minimum age for land-owning farmers; applicant must qualify under scheme rules.",
-                income: "No general ₹2 lakh income ceiling; exclusion rules apply.",
-                target: "Eligible landholding farmer families",
-                docs: "Aadhaar, land records and bank account details",
-                mode: "Official PM-KISAN portal or eligible CSC",
-                url: "https://pmkisan.gov.in/"
-            },
-            ayushman: {
-                name: "Ayushman Bharat (PM-JAY)",
-                category: "Healthcare",
-                benefit: "Up to ₹5 lakh per eligible family per year for covered hospital treatment",
-                age: "No general age limit for eligible beneficiaries",
-                income: "Eligibility is based on applicable beneficiary criteria, not a universal ₹2 lakh limit.",
-                target: "Eligible families under applicable beneficiary criteria",
-                docs: "Aadhaar or other accepted ID and beneficiary verification documents",
-                mode: "Official PM-JAY beneficiary services or empanelled hospitals",
-                url: "https://nha.gov.in/"
-            },
-            awas: {
-                name: "PM Awas Yojana (Rural)",
-                category: "Housing",
-                benefit: "Housing assistance according to applicable scheme provisions",
-                age: "Household and applicant criteria apply",
-                income: "Selection depends on applicable rural housing eligibility and priority rules.",
-                target: "Eligible rural households meeting housing deprivation criteria",
-                docs: "Identity documents and household or housing verification records",
-                mode: "Gram Panchayat and official PMAY-G channels",
-                url: "https://pmayg.nic.in/"
-            },
-            sukanya: {
-                name: "Sukanya Samriddhi Yojana",
-                category: "Financial Security",
-                benefit: "Savings account with interest according to notified rates",
-                age: "Girl child must generally be under 10 years when the account is opened",
-                income: "No general family-income ceiling for opening an account",
-                target: "Eligible girl child and her parent or legal guardian",
-                docs: "Girl child's birth certificate and guardian KYC documents",
-                mode: "Participating post office or authorised bank",
-                url: "https://www.nsiindia.gov.in/"
-            },
-            shram: {
-                name: "PM Shram Yogi Maandhan",
-                category: "Pension",
-                benefit: "Monthly pension of ₹3,000 after attaining 60 years, subject to scheme rules",
-                age: "Entry age generally 18–40 years",
-                income: "Eligible unorganised workers generally have monthly income up to ₹15,000 and must meet other conditions.",
-                target: "Eligible unorganised-sector workers",
-                docs: "Aadhaar and savings bank account details",
-                mode: "Official scheme portal or authorised CSC",
-                url: "https://maandhan.in/"
-            },
-            scholarship: {
-                name: "Post Matric Scholarship",
-                category: "Education",
-                benefit: "Financial assistance according to the applicable scholarship scheme",
-                age: "Depends on the specific scholarship and course",
-                income: "Income ceiling depends on the scholarship category and scheme",
-                target: "Students meeting the applicable category and course requirements",
-                docs: "Student ID, income certificate and applicable category or academic documents",
-                mode: "Applicable state or national scholarship portal",
-                url: "https://scholarships.gov.in/"
-            }
-        };
+        const schemes = <asp:Literal ID="litSchemesJson" runat="server" Text="{}" />;
 
         function setText(id, value) {
             document.getElementById(id).textContent = value;
@@ -195,6 +113,7 @@
 
         function updateColumn(index, key) {
             const scheme = schemes[key];
+            if (!scheme) return;
 
             setText("name" + index, scheme.name);
             setText("category" + index, scheme.category);

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -11,7 +11,14 @@ namespace gram_sahayak
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            if (Session["UserId"] != null || (Session["IsLoggedIn"] != null && (bool)Session["IsLoggedIn"]))
+            {
+                Response.Redirect("~/Pages/Home.aspx");
+            }
+            else
+            {
+                Response.Redirect("~/Pages/Login.aspx");
+            }
         }
     }
 }

@@ -2,22 +2,46 @@
 <%@ Register Src="~/ViewSwitcher.ascx" TagPrefix="friendlyUrls" TagName="ViewSwitcher" %>
 
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en">
 <head runat="server">
-    <meta name="viewport" content="width=device-width" />
-    <title></title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gram Sahayak - Government Schemes</title>
+    <link href="<%= ResolveUrl("~/Content/master.css") %>" rel="stylesheet" />
     <asp:ContentPlaceHolder runat="server" ID="HeadContent" />
 </head>
 <body>
     <form id="form1" runat="server">
-    <div>
-        <h1>Mobile Master Page</h1>
-        <asp:ContentPlaceHolder runat="server" ID="FeaturedContent" />
-        <section class="content-wrapper main-content clear-fix">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" EnablePartialRendering="true" />
+        <header class="site-header">
+            <div class="header-container">
+                <a href="<%= ResolveUrl("~/Pages/Home.aspx") %>" class="brand">
+                    <img src="<%= ResolveUrl("~/image/wheat-logo.svg") %>" alt="Gram Sahayak" class="brand-icon" width="36" height="36" />
+                    <span class="brand-text">
+                        <strong>ગ્રામ સહાયક</strong>
+                        <small>GRAM SAHAYAK</small>
+                    </span>
+                </a>
+                <nav class="main-nav" id="mainNav">
+                    <a href="<%= ResolveUrl("~/Pages/Home.aspx") %>" class="nav-link">Home</a>
+                    <a href="<%= ResolveUrl("~/Pages/Checkeligibility.aspx") %>" class="nav-link">Check Eligibility</a>
+                    <a href="<%= ResolveUrl("~/Pages/Schemes.aspx") %>" class="nav-link">Schemes</a>
+                    <a href="<%= ResolveUrl("~/Pages/Compare.aspx") %>" class="nav-link">Compare</a>
+                    <a href="<%= ResolveUrl("~/Pages/FAQ.aspx") %>" class="nav-link">FAQ</a>
+                    <a href="<%= ResolveUrl("~/Pages/Help.aspx") %>" class="nav-link">Help</a>
+                    <% if (Session["UserId"] != null || Session["IsLoggedIn"] != null) { %>
+                        <a href="<%= ResolveUrl("~/Pages/Profile.aspx") %>" class="nav-link nav-profile-link">Profile</a>
+                    <% } else { %>
+                        <a href="<%= ResolveUrl("~/Pages/Login.aspx") %>" class="nav-link">Login</a>
+                    <% } %>
+                </nav>
+            </div>
+        </header>
+        <main class="page-content">
+            <asp:ContentPlaceHolder runat="server" ID="FeaturedContent" />
             <asp:ContentPlaceHolder runat="server" ID="MainContent" />
-        </section>
-        <friendlyUrls:ViewSwitcher runat="server" />
-    </div>
+            <friendlyUrls:ViewSwitcher runat="server" />
+        </main>
     </form>
 </body>
 </html>

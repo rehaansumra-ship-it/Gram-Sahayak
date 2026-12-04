@@ -9,9 +9,12 @@
 
 namespace gram_sahayak.Pages
 {
-
-
     public partial class Help
     {
+        protected global::System.Web.UI.WebControls.TextBox ratingValue;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvRating;
+        protected global::System.Web.UI.WebControls.RangeValidator rvRating;
+        protected global::System.Web.UI.WebControls.TextBox feedbackText;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvFeedback;
     }
 }

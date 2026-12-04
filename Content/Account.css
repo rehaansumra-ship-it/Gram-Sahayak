@@ -1,0 +1,281 @@
+﻿
+/* Main page background */
+.account-container {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: #f5f8f4;
+    font-family: Arial, sans-serif;
+}
+
+/* Main card */
+.account-card {
+    width: 100%;
+    max-width: 950px;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+}
+
+/* Green information panel */
+.account-info {
+    background: #176b45;
+    color: #ffffff;
+    padding: 55px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+    .account-info h1 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 24px;
+    }
+
+    .account-info h2 {
+        font-size: 23px;
+        line-height: 1.5;
+        margin-bottom: 15px;
+    }
+
+    .account-info p {
+        font-size: 15px;
+        line-height: 1.8;
+        color: #edf8f0;
+    }
+
+/* Registration form */
+.account-form {
+    padding: 40px;
+}
+
+    .account-form h2 {
+        color: #173d2b;
+        font-size: 28px;
+        margin: 0 0 8px;
+    }
+
+.subtitle {
+    color: #6b7280;
+    margin-bottom: 25px;
+}
+
+/* Form fields */
+.form-group {
+    margin-bottom: 17px;
+}
+
+    .form-group label {
+        display: block;
+        color: #303b34;
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+.form-control {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #d5ddd6;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    .form-control:focus {
+        border-color: #218653;
+        box-shadow: 0 0 0 3px rgba(33, 134, 83, 0.12);
+    }
+
+/* Validation and error messages */
+.error-message {
+    display: block;
+    color: #d62828;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.validation-summary {
+    color: #b42318;
+    background: #fff0ef;
+    border: 1px solid #ffd2cf;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+}
+
+    .validation-summary ul {
+        margin-bottom: 0;
+        padding-left: 20px;
+    }
+
+/* Success message */
+.success-message {
+    display: block;
+    color: #176b45;
+    background: #e9f7ee;
+    border-radius: 7px;
+    padding: 10px 12px;
+    margin: 12px 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.info-message {
+    display: block;
+    color: #1e40af;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 7px;
+    padding: 10px 12px;
+    margin: 12px 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.field-hint {
+    display: block;
+    color: #6b7280;
+    font-size: 12.5px;
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+.forgot-link {
+    color: #176b45;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+    .forgot-link:hover {
+        text-decoration: underline;
+    }
+
+.step-indicator {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.step-pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #eef2ef;
+    color: #5e665f;
+}
+
+.step-pill.active {
+    background: #176b45;
+    color: #ffffff;
+}
+
+.step-pill.completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.secondary-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    gap: 10px;
+}
+
+.secondary-link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #176b45;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+    .secondary-link-btn:hover {
+        text-decoration: underline;
+    }
+
+/* Saffron register button */
+.account-button {
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    background: #f39a24;
+    color: #ffffff;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: background 0.2s;
+}
+
+    .account-button:hover {
+        background: #df8210;
+    }
+
+/* Link below the form */
+.account-footer {
+    text-align: center;
+    color: #5e665f;
+    font-size: 14px;
+    margin-top: 24px;
+}
+
+    .account-footer a {
+        color: #176b45;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+        .account-footer a:hover {
+            text-decoration: underline;
+        }
+
+/* Mobile responsive layout */
+@media screen and (max-width: 700px) {
+    .account-container {
+        padding: 20px 12px;
+    }
+
+    .account-card {
+        grid-template-columns: 1fr;
+    }
+
+    .account-info {
+        padding: 30px 25px;
+    }
+
+        .account-info h1 {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .account-info h2 {
+            font-size: 20px;
+        }
+
+    .account-form {
+        padding: 28px 22px;
+    }
+
+        .account-form h2 {
+            font-size: 24px;
+        }
+}

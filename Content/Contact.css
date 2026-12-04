@@ -1,0 +1,245 @@
+/* ==========================================================================
+   GRAM SAHAYAK - DISTRICT OFFICE CONTACT & CITIZEN SUPPORT DESK
+   Theme: Official Gujarat & Central Government Citizen Portal
+   ========================================================================== */
+
+.contact-page {
+    background-color: #f8fafc;
+    min-height: calc(100vh - 200px);
+    padding: 36px 0 60px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.contact-container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.contact-header {
+    margin-bottom: 32px;
+}
+
+.contact-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.contact-header h1 {
+    font-size: 28px;
+    color: #0f172a;
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+
+.contact-header p {
+    font-size: 14.5px;
+    color: #475569;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* 2-column layout */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 28px;
+    align-items: start;
+}
+
+/* Contact Cards */
+.contact-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    margin-bottom: 24px;
+}
+
+.contact-card h2 {
+    font-size: 19px;
+    color: #0f172a;
+    font-weight: 700;
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-card-sub {
+    font-size: 13.5px;
+    color: #64748b;
+    margin: 0 0 20px;
+}
+
+/* Form elements */
+.contact-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.contact-full-col {
+    grid-column: 1 / -1;
+}
+
+.contact-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.contact-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.contact-input,
+.contact-select,
+.contact-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #0f172a;
+    background-color: #ffffff;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.contact-input:focus,
+.contact-select:focus,
+.contact-textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    outline: none;
+}
+
+.contact-textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.contact-btn-submit {
+    background-color: #047857;
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-btn-submit:hover {
+    background-color: #065f46;
+}
+
+.contact-feedback-box {
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.contact-feedback-success {
+    background-color: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+}
+
+.contact-feedback-error {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+/* Sidebar Info Cards */
+.office-directory-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    margin-bottom: 20px;
+}
+
+.office-directory-box h3 {
+    font-size: 16px;
+    color: #0f172a;
+    margin: 0 0 12px;
+    font-weight: 700;
+}
+
+.office-info-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+}
+
+.office-info-item:last-child {
+    border-bottom: none;
+}
+
+.office-icon {
+    font-size: 18px;
+    color: #2563eb;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.office-text h4 {
+    margin: 0 0 3px;
+    font-size: 13.5px;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.office-text p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.office-text a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.office-text a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form-grid {
+        grid-template-columns: 1fr;
+    }
+}

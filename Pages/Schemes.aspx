@@ -34,21 +34,21 @@
                 <div class="filter-group">
                     <h3>Target Category</h3>
 
-                    <label><input type="checkbox" class="category-filter" value="agriculture" checked /> Farmers &amp; Agriculture</label>
+                    <label><input type="checkbox" class="category-filter" value="agriculture" /> Farmers &amp; Agriculture</label>
                     <label><input type="checkbox" class="category-filter" value="education" /> Students &amp; Education</label>
                     <label><input type="checkbox" class="category-filter" value="women" /> Women &amp; Girls</label>
                     <label><input type="checkbox" class="category-filter" value="senior" /> Senior Citizens</label>
-                    <label><input type="checkbox" class="category-filter" value="healthcare" checked /> Healthcare &amp; Insurance</label>
+                    <label><input type="checkbox" class="category-filter" value="healthcare" /> Healthcare &amp; Insurance</label>
                     <label><input type="checkbox" class="category-filter" value="pension" /> Pension &amp; Welfare</label>
                     <label><input type="checkbox" class="category-filter" value="housing" /> Housing Assistance</label>
                 </div>
 
                 <div class="filter-group">
                     <h3>Maximum Family Income</h3>
-                    <div class="income-value">Up to ₹<span id="incomeDisplay">2,50,000</span> / year</div>
+                    <div class="income-value">Up to ₹<span id="incomeDisplay">5,00,000</span> / year</div>
 
                     <input type="range" id="incomeRange" min="50000" max="1000000"
-                        step="50000" value="250000" />
+                        step="50000" value="500000" />
 
                     <div class="range-labels">
                         <span>₹50,000</span>
@@ -76,133 +76,35 @@
                 </div>
 
                 <div class="scheme-cards" id="schemeCards">
+                    <asp:Repeater ID="rptSchemes" runat="server">
+                        <ItemTemplate>
+                            <article class="all-scheme-card"
+                                data-category="<%# HttpUtility.HtmlAttributeEncode(Convert.ToString(Eval("FilterCategory"))) %>"
+                                data-income="<%# Eval("MaxIncomeLimit") %>"
+                                data-state="<%# HttpUtility.HtmlAttributeEncode(Convert.ToString(Eval("StateScope"))) %>"
+                                data-search="<%# HttpUtility.HtmlAttributeEncode(Convert.ToString(Eval("SearchTokens"))) %>">
 
-                    <article class="all-scheme-card" data-category="agriculture"
-                        data-income="250000" data-state="national"
-                        data-search="pm kisan samman nidhi farmer agriculture 6000 cash support">
+                                <div class="card-meta">
+                                    <span class="scheme-badge"><%# HttpUtility.HtmlEncode(Convert.ToString(Eval("Category"))) %></span>
+                                    <strong><%# HttpUtility.HtmlEncode(Convert.ToString(Eval("ShortBenefit"))) %></strong>
+                                </div>
 
-                        <div class="card-meta">
-                            <span class="scheme-badge">Agriculture</span>
-                            <strong>₹6,000 / year</strong>
-                        </div>
+                                <h2><%# HttpUtility.HtmlEncode(Convert.ToString(Eval("SchemeName"))) %></h2>
+                                <div class="scheme-gujarati-sub"><%# HttpUtility.HtmlEncode(Convert.ToString(Eval("GujaratiName"))) %></div>
+                                <p><%# HttpUtility.HtmlEncode(Convert.ToString(Eval("Benefit"))) %></p>
 
-                        <h2>PM Kisan Samman Nidhi</h2>
-                        <p>Direct financial assistance in three instalments to eligible farmer families, subject to scheme rules.</p>
-                        <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
-                    </article>
-
-                    <article class="all-scheme-card" data-category="healthcare"
-                        data-income="250000" data-state="national"
-                        data-search="ayushman bharat pm jay healthcare health insurance 5 lakhs medical coverage">
-
-                        <div class="card-meta">
-                            <span class="scheme-badge">Healthcare</span>
-                            <strong>Up to ₹5 lakh</strong>
-                        </div>
-
-                        <h2>Ayushman Bharat (PM-JAY)</h2>
-                        <p>Hospitalisation coverage for eligible families according to the scheme's eligibility rules.</p>
-                        <a href="https://pmjay.gov.in/" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
-                    </article>
-
-                    <article class="all-scheme-card" data-category="housing"
-                        data-income="300000" data-state="national"
-                        data-search="pm awas yojana rural housing home assistance subsidy">
-
-                        <div class="card-meta">
-                            <span class="scheme-badge">Housing</span>
-                            <strong>Housing assistance</strong>
-                        </div>
-
-                        <h2>PM Awas Yojana (Rural)</h2>
-                        <p>Financial support for eligible rural families to construct a permanent home under applicable rules.</p>
-                        <a href="https://pmayg.nic.in/" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
-                    </article>
-
-                    <article class="all-scheme-card" data-category="women"
-                        data-income="300000" data-state="national"
-                        data-search="sukanya samriddhi yojana girl child savings financial security interest">
-
-                        <div class="card-meta">
-                            <span class="scheme-badge">Women &amp; Girls</span>
-                            <strong>Long-term savings</strong>
-                        </div>
-
-                        <h2>Sukanya Samriddhi Yojana</h2>
-                        <p>A savings scheme for eligible girl children, subject to applicable account and deposit rules.</p>
-                        <a href="https://www.nsiindia.gov.in/" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
-                    </article>
-
-                    <article class="all-scheme-card" data-category="pension"
-                        data-income="250000" data-state="national"
-                        data-search="pradhan mantri shram yogi maandhan pension monthly pension worker">
-
-                        <div class="card-meta">
-                            <span class="scheme-badge">Pension</span>
-                            <strong>Monthly pension</strong>
-                        </div>
-
-                        <h2>PM Shram Yogi Maandhan</h2>
-                        <p>A voluntary contributory pension scheme for eligible workers in the unorganised sector.</p>
-                        <a href="https://maandhan.in/" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
-                    </article>
-
-                    <article class="all-scheme-card" data-category="education"
-                        data-income="250000" data-state="gujarat"
-                        data-search="post matric scholarship students education tuition fees financial assistance">
-
-                        <div class="card-meta">
-                            <span class="scheme-badge">Education</span>
-                            <strong>Education assistance</strong>
-                        </div>
-
-                        <h2>Post Matric Scholarship</h2>
-                        <p>Scholarship assistance for eligible students according to the relevant programme criteria.</p>
-                        <a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
-                    </article>
-
-                    <article class="all-scheme-card" data-category="senior"
-                        data-income="250000" data-state="national"
-                        data-search="senior citizens old age pension national social assistance programme">
-
-                        <div class="card-meta">
-                            <span class="scheme-badge">Senior Citizens</span>
-                            <strong>Pension support</strong>
-                        </div>
-
-                        <h2>National Social Assistance Programme</h2>
-                        <p>Social assistance for eligible older people and other groups covered by programme rules.</p>
-                        <a href="https://nsap.nic.in/" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
-                    </article>
-
-                    <article class="all-scheme-card" data-category="agriculture"
-                        data-income="500000" data-state="national"
-                        data-search="pradhan mantri fasal bima yojana crop insurance agriculture farmers">
-
-                        <div class="card-meta">
-                            <span class="scheme-badge">Agriculture</span>
-                            <strong>Crop insurance</strong>
-                        </div>
-
-                        <h2>Pradhan Mantri Fasal Bima Yojana</h2>
-                        <p>Crop insurance for eligible farmers based on notified crops, areas and enrolment conditions.</p>
-                        <a href="https://pmfby.gov.in/" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
-                    </article>
-
-                    <article class="all-scheme-card" data-category="women"
-                        data-income="300000" data-state="national"
-                        data-search="pradhan mantri ujjwala yojana women lpg gas connection">
-
-                        <div class="card-meta">
-                            <span class="scheme-badge">Women</span>
-                            <strong>LPG connection support</strong>
-                        </div>
-
-                        <h2>Pradhan Mantri Ujjwala Yojana</h2>
-                        <p>Support for eligible women from poor households to obtain LPG connections under scheme rules.</p>
-                        <a href="https://www.pmuy.gov.in/" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
-                    </article>
-
+                                <div class="scheme-card-actions">
+                                    <a href="<%# HttpUtility.HtmlAttributeEncode(Convert.ToString(Eval("ApplicationLink"))) %>" target="_blank" rel="noopener noreferrer">Official Website ↗</a>
+                                    <button type="button"
+                                        class='btn-save-scheme <%# (bool)Eval("IsSaved") ? "saved" : "" %>'
+                                        data-scheme-id='<%# Eval("SchemeId") %>'
+                                        onclick="toggleSaveScheme(this)">
+                                        <%# (bool)Eval("IsSaved") ? "✓ Saved" : "☆ Save Scheme" %>
+                                    </button>
+                                </div>
+                            </article>
+                        </ItemTemplate>
+                    </asp:Repeater>
                 </div>
 
                 <div id="noSchemesFound" class="no-schemes" hidden>
@@ -257,6 +159,7 @@
 
         return cards.filter(card => {
             const categoryMatch =
+                selectedCategories.length === 0 ||
                 selectedCategories.includes(card.dataset.category);
 
             const incomeMatch =
@@ -397,6 +300,39 @@
 
     renderSchemes();
 })();
+
+function toggleSaveScheme(button) {
+    var schemeId = Number(button.getAttribute("data-scheme-id"));
+    if (!schemeId) return;
+
+    button.disabled = true;
+    fetch("<%= ResolveUrl("~/Pages/Schemes.aspx/ToggleSaveScheme") %>", {
+        method: "POST",
+        headers: { "Content-Type": "application/json; charset=utf-8" },
+        body: JSON.stringify({ schemeId: schemeId })
+    })
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+        var result = data && data.d ? data.d : data;
+        if (result && result.success) {
+            if (result.saved) {
+                button.classList.add("saved");
+                button.textContent = "✓ Saved";
+            } else {
+                button.classList.remove("saved");
+                button.textContent = "☆ Save Scheme";
+            }
+        } else if (result && result.message) {
+            alert(result.message);
+        }
+    })
+    .catch(function () {
+        alert("Unable to update saved scheme right now. Please try again.");
+    })
+    .finally(function () {
+        button.disabled = false;
+    });
+}
 </script>
 
 </asp:Content>

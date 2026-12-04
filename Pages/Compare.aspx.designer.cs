@@ -9,9 +9,11 @@
 
 namespace gram_sahayak.Pages
 {
-
-
     public partial class Compare
     {
+        protected global::System.Web.UI.WebControls.Literal litSelect1Options;
+        protected global::System.Web.UI.WebControls.Literal litSelect2Options;
+        protected global::System.Web.UI.WebControls.Literal litSelect3Options;
+        protected global::System.Web.UI.WebControls.Literal litSchemesJson;
     }
 }

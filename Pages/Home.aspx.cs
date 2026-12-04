@@ -1,9 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
+using gram_sahayak.Data;
 
 namespace gram_sahayak.Pages
 {
@@ -11,7 +8,18 @@ namespace gram_sahayak.Pages
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (!IsPostBack)
+            {
+                var schemes = DbHelper.GetAllSchemes();
+                rptPopularSchemes.DataSource = schemes.Take(4).ToList();
+                rptPopularSchemes.DataBind();
 
+                if (schemes.Count > 0)
+                {
+                    litHeroSchemeCount.Text = schemes.Count.ToString();
+                    litTotalSchemesLabel.Text = $"View All {schemes.Count} Schemes →";
+                }
+            }
         }
     }
 }

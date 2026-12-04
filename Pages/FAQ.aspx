@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="FAQ.aspx.cs" Inherits="gram_sahayak.Pages.FAQ" %>
+<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="FAQ.aspx.cs" Inherits="gram_sahayak.Pages.FAQ" %>
 
 
 <asp:Content ID="FAQHead" ContentPlaceHolderID="HeadContent" runat="server">
@@ -93,8 +93,8 @@
                     <span class="faq-chevron">&#8964;</span>
                 </button>
                 <div class="faq-answer" hidden>
-                    <p>Yes. Complete the eligibility questionnaire and submit your details. The results page can display multiple schemes whose configured rules match your answers.</p>
-                    <p>Open <a href="Schemes.aspx">Eligible Schemes</a> to review the results, or use <a href="AllSchemes.aspx">All Schemes</a> to explore the available scheme catalogue, if that page is part of your project.</p>
+                    <p>Yes. Complete the eligibility questionnaire and submit your details. The results page displays multiple schemes matching your answers.</p>
+                    <p>Open <a href="Checkeligibility.aspx">Check Eligibility</a> to run the check, or browse <a href="Schemes.aspx">All Schemes</a> to explore the full scheme catalogue.</p>
                 </div>
             </article>
 
@@ -186,7 +186,7 @@
             <p>Our support desk coordinates directly with local Panchayat offices and regional centres. Reach out to our civic experts anytime.</p>
         </div>
         <div class="faq-support-actions">
-            <a class="faq-support-primary" href="Contact.aspx">Go to Support Page</a>
+            <a class="faq-support-primary" href="<%= ResolveUrl("~/Contact.aspx") %>">Go to Support Page</a>
             <a class="faq-support-secondary" href="mailto:support@gramsahayak.in?subject=Gram%20Sahayak%20Help">Email Support</a>
         </div>
     </div>
